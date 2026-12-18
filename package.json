@@ -8,6 +8,7 @@
         "build": "nuxt build",
         "dev": "nuxt dev",
         "generate": "nuxt generate",
+        "test:odrl": "node --test scripts/check-odrl-parties.mjs",
         "preview": "nuxt preview",
         "preinstall": "npx only-allow pnpm",
         "postinstall": "nuxt prepare"
