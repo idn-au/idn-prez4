@@ -211,15 +211,50 @@ prez:ProfilesGraph {
         ] ;
     .
 
+    # Parties can be attached to rules or to duties within permissions.
+    _:odrlPartyRulePath
+        sh:alternativePath (
+            odrl:permission
+            odrl:prohibition
+            odrl:obligation
+            ( odrl:permission odrl:duty )
+        ) ;
+    .
+
+    _:odrlPartyFunctionPath
+        sh:alternativePath ( odrl:assigner odrl:assignee ) ;
+    .
+
+    # Support existing catalogue links and ODRL's native member-to-collection link.
+    _:odrlPartyMemberPath
+        sh:alternativePath (
+            schema:hasPart
+            [ sh:inversePath odrl:partOf ]
+        ) ;
+    .
+
     # Reusable ODRL paths shared by the ATNS and generic ODRL Agreement profiles.
     # The paths remain in one union so all ODRL enrichment remains optional.
     prez:OdrlAgreementEmbeddedPropertyShape
         a sh:PropertyShape ;
         schema:name "Embedded ODRL Agreement structure"@en ;
-        schema:description "Reusable optional property paths for presenting an odrl:Agreement with its permissions, prohibitions, obligations, duties, actions, parties, targets and available target geometry. The shape is used by both prez:AtnsEntityProfile and prez:OdrlAgreementProfile so that the embedded ODRL structure is maintained in one place."@en ;
+        schema:description "Reusable optional property paths for presenting an odrl:Agreement with its permissions, prohibitions, obligations, duties, actions, parties, party collections and their members, targets and available target geometry. Membership supports schema:hasPart and inverse odrl:partOf. The shape is used by both prez:AtnsEntityProfile and prez:OdrlAgreementProfile so that the embedded ODRL structure is maintained in one place."@en ;
         sh:path [
             sh:union (
                 shext:allPredicateValues
+                ( _:odrlPartyRulePath _:odrlPartyFunctionPath rdf:type )
+                ( _:odrlPartyRulePath _:odrlPartyFunctionPath schema:name )
+                ( _:odrlPartyRulePath _:odrlPartyFunctionPath schema:description )
+                ( _:odrlPartyRulePath _:odrlPartyFunctionPath schema:citation )
+                ( _:odrlPartyRulePath _:odrlPartyFunctionPath schema:alternateName )
+                ( _:odrlPartyRulePath _:odrlPartyFunctionPath schema:url )
+                ( _:odrlPartyRulePath _:odrlPartyFunctionPath schema:provider )
+                ( _:odrlPartyRulePath _:odrlPartyFunctionPath _:odrlPartyMemberPath )
+                ( _:odrlPartyRulePath _:odrlPartyFunctionPath _:odrlPartyMemberPath rdf:type )
+                ( _:odrlPartyRulePath _:odrlPartyFunctionPath _:odrlPartyMemberPath schema:name )
+                ( _:odrlPartyRulePath _:odrlPartyFunctionPath _:odrlPartyMemberPath schema:alternateName )
+                ( _:odrlPartyRulePath _:odrlPartyFunctionPath _:odrlPartyMemberPath schema:description )
+                ( _:odrlPartyRulePath _:odrlPartyFunctionPath _:odrlPartyMemberPath schema:url )
                 ( odrl:permission rdf:type )
                 ( odrl:permission dcterms:title )
                 ( odrl:permission schema:name )
@@ -259,27 +294,7 @@ prez:ProfilesGraph {
                 ( odrl:obligation odrl:action skos:prefLabel )
                 ( odrl:obligation odrl:action skos:definition )
                 ( odrl:obligation odrl:assigner )
-                ( odrl:obligation odrl:assigner rdf:type )
-                ( odrl:obligation odrl:assigner schema:name )
-                ( odrl:obligation odrl:assigner schema:alternateName )
-                ( odrl:obligation odrl:assigner schema:url )
-                ( odrl:obligation odrl:assigner schema:provider )
-                ( odrl:obligation odrl:assigner schema:hasPart )
-                ( odrl:obligation odrl:assigner schema:hasPart rdf:type )
-                ( odrl:obligation odrl:assigner schema:hasPart schema:name )
-                ( odrl:obligation odrl:assigner schema:hasPart schema:alternateName )
-                ( odrl:obligation odrl:assigner schema:hasPart schema:url )
                 ( odrl:obligation odrl:assignee )
-                ( odrl:obligation odrl:assignee rdf:type )
-                ( odrl:obligation odrl:assignee schema:name )
-                ( odrl:obligation odrl:assignee schema:alternateName )
-                ( odrl:obligation odrl:assignee schema:url )
-                ( odrl:obligation odrl:assignee schema:provider )
-                ( odrl:obligation odrl:assignee schema:hasPart )
-                ( odrl:obligation odrl:assignee schema:hasPart rdf:type )
-                ( odrl:obligation odrl:assignee schema:hasPart schema:name )
-                ( odrl:obligation odrl:assignee schema:hasPart schema:alternateName )
-                ( odrl:obligation odrl:assignee schema:hasPart schema:url )
                 ( odrl:obligation odrl:target )
                 ( odrl:obligation odrl:target rdf:type )
                 ( odrl:obligation odrl:target schema:name )
